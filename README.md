@@ -17,6 +17,8 @@ A powerful Model Context Protocol (MCP) server that provides seamless IMAP email
 
 ## Installation
 
+This fork requires Node.js 20.19.0 or later in the 20.x line, or Node.js 22.12.0 or later. Upgrade Node.js before installing if you are on 18.x or 21.x.
+
 ### Run via npx (No Installation Required)
 
 Once published to npm, you can run the server directly without cloning or building anything — `npx` downloads the prebuilt package and runs it:

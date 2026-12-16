@@ -11,11 +11,31 @@ on:
     #   - "src/**/*.jsx"
 
 jobs:
+  review-config:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions: {}
+    outputs:
+      enabled: ${{ steps.config.outputs.enabled }}
+    steps:
+      - name: Check optional review configuration
+        id: config
+        env:
+          SKIP_OPTIONAL_REVIEW: ${{ github.repository == 'rabitem/imap-mcp-server' && secrets.CLAUDE_CODE_OAUTH_TOKEN == '' }}
+        run: |
+          if [ "$SKIP_OPTIONAL_REVIEW" = true ]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "Claude review skipped because this fork has no OAuth token configured." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
   claude-review:
+    needs: review-config
     # Fork PRs don't get access to repo secrets or OIDC tokens, so the review
     # action can't authenticate and the job always fails. Skip it for forks;
     # external PRs are still covered by build/lint/security/test.
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event.pull_request.head.repo.full_name == github.repository && needs.review-config.outputs.enabled == 'true'
 
     runs-on: ubuntu-latest
     permissions:
