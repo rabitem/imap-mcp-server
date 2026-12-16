@@ -71,7 +71,7 @@ touch `src/`. Keep the suite green (currently 271 tests).
 
 ## Conventions
 
-- TypeScript, ESM (`"type": "module"`), Node ≥ 18.
+- TypeScript, ESM (`"type": "module"`), Node.js 20.19.x through 20.x or 22.12.0 and later.
 - Tool names are stable public API: `imap_*`. Do not rename without a strong
   reason and a migration note.
 - Zod schemas describe every tool input; every field gets a `.describe()` that

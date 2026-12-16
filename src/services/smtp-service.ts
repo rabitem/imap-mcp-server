@@ -1,11 +1,11 @@
-import nodemailer from 'nodemailer';
+import nodemailer, { type SendMailOptions, type Transporter } from 'nodemailer';
 import MailComposer from 'nodemailer/lib/mail-composer/index.js';
 import { ImapAccount, EmailComposer, SmtpConfig } from '../types/index.js';
 
 export class SmtpService {
-  private transporters: Map<string, nodemailer.Transporter> = new Map();
+  private transporters: Map<string, Transporter> = new Map();
 
-  async createTransporter(account: ImapAccount): Promise<nodemailer.Transporter> {
+  async createTransporter(account: ImapAccount): Promise<Transporter> {
     if (this.transporters.has(account.id)) {
       return this.transporters.get(account.id)!;
     }
@@ -104,7 +104,7 @@ export class SmtpService {
     };
   }
 
-  private toMailOptions(account: ImapAccount, email: EmailComposer): nodemailer.SendMailOptions {
+  private toMailOptions(account: ImapAccount, email: EmailComposer): SendMailOptions {
     return {
       from: email.from || account.email || account.user,
       to: email.to,
